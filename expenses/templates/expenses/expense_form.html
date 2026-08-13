@@ -57,16 +57,54 @@
         </div>
 
         <div class="form-group">
-            <label for="category">Category</label>
-            <input
-                type="text"
-                id="category"
-                name="category"
-                value="{{ expense.category|default:'' }}"
-                placeholder="Example: Food"
-                required
-            >
-        </div>
+    <label>Category:</label>
+
+    <select name="category" required>
+
+        <option value="">Select Category</option>
+
+        <option value="Food"
+            {% if expense.category == "Food" %}selected{% endif %}>
+            Food
+        </option>
+
+        <option value="Travel"
+            {% if expense.category == "Travel" %}selected{% endif %}>
+            Travel
+        </option>
+
+        <option value="Shopping"
+            {% if expense.category == "Shopping" %}selected{% endif %}>
+            Shopping
+        </option>
+
+        <option value="Grocery"
+            {% if expense.category == "Grocery" %}selected{% endif %}>
+            Grocery
+        </option>
+
+        <option value="Bills"
+            {% if expense.category == "Bills" %}selected{% endif %}>
+            Bills
+        </option>
+
+        <option value="Entertainment"
+            {% if expense.category == "Entertainment" %}selected{% endif %}>
+            Entertainment
+        </option>
+
+        <option value="Health"
+            {% if expense.category == "Health" %}selected{% endif %}>
+            Health
+        </option>
+
+        <option value="Other"
+            {% if expense.category == "Other" %}selected{% endif %}>
+            Other
+        </option>
+
+    </select>
+</div>
 
         <div class="form-group">
             <label for="date">Date</label>
