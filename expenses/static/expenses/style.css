@@ -1,42 +1,29 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f6f8;
+    background: #f5f7fb;
     margin: 0;
-    padding: 40px;
+    padding: 40px 20px;
+    color: #1f2937;
 }
 
 .container {
-    max-width: 800px;
+    max-width: 900px;
     margin: auto;
 }
 
+/* Heading */
+
 h1 {
     text-align: center;
+    margin-bottom: 30px;
+    color: #111827;
 }
 
-.add-button {
-    display: inline-block;
-    padding: 10px 15px;
-    background-color: #222;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    margin-bottom: 20px;
-}
-
-.expense-card {
-    background-color: white;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-radius: 8px;
-}
-
-.delete-button {
-    padding: 8px 12px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
+/* Summary */
 
 .summary {
     display: flex;
@@ -46,66 +33,119 @@ h1 {
 
 .summary div {
     flex: 1;
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
     text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
 }
 
 .summary h3 {
-    margin-top: 0;
+    margin: 0 0 10px;
+    color: #6b7280;
+    font-size: 15px;
 }
 
 .summary p {
-    font-size: 24px;
+    margin: 0;
+    font-size: 28px;
     font-weight: bold;
+    color: #111827;
 }
 
-.edit-button {
+/* Add Expense Button */
+
+.add-button {
     display: inline-block;
-    padding: 9px 16px;
-    background-color:darkgray;
+    padding: 11px 18px;
+    background-color: #2563eb;
     color: white;
     text-decoration: none;
-    border-radius: 2px solid black;
-    margin-right: 8px;
-    font-size: 14px;
-    
+    border-radius: 7px;
+    margin-bottom: 25px;
+    font-weight: bold;
+    transition: 0.2s;
 }
 
-.edit-button:hover {
-    background-color:greenyellow;
+.add-button:hover {
+    background-color: #1d4ed8;
 }
 
-.delete-button {
-    padding: 9px 16px;
-    background-color:darkgrey;
-    color: white;
-    border: none;
-    border-radius: 2px solid black;
-    cursor: pointer;
-    font-size: 14px;
+/* Expense Card */
+
+.expense-card {
+    background-color: white;
+    padding: 22px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
 }
 
-.delete-button:hover {
-    background-color:crimson;
+.expense-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #111827;
 }
+
+.expense-card p {
+    margin: 7px 0;
+    color: #4b5563;
+}
+
+/* Action Buttons */
+
 .action-buttons {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: 15px;
+    margin-top: 18px;
 }
 
 .action-buttons form {
     margin: 0;
 }
 
+/* Edit Button */
+
+.edit-button {
+    display: inline-block;
+    padding: 9px 16px;
+    background-color: #f59e0b;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.edit-button:hover {
+    background-color: #d97706;
+}
+
+/* Delete Button */
+
+.delete-button {
+    padding: 9px 16px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.delete-button:hover {
+    background-color: #dc2626;
+}
+
+/* Expense Form */
+
 .expense-form {
     background-color: white;
     padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
 }
 
 .form-group {
@@ -116,16 +156,22 @@ h1 {
     display: block;
     margin-bottom: 7px;
     font-weight: bold;
+    color: #374151;
 }
 
 .form-group input,
 .form-group textarea {
     width: 100%;
-    padding: 10px;
+    padding: 11px;
     border: 1px solid #d1d5db;
-    border-radius: 6px;
-    box-sizing: border-box;
+    border-radius: 7px;
     font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #2563eb;
 }
 
 .form-group textarea {
@@ -133,16 +179,64 @@ h1 {
     resize: vertical;
 }
 
+/* Form Button */
+
 .expense-form button {
-    padding: 10px 18px;
+    padding: 11px 20px;
     background-color: #2563eb;
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
     font-size: 15px;
+    font-weight: bold;
 }
 
 .expense-form button:hover {
     background-color: #1d4ed8;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 25px 15px;
+    }
+
+    .summary {
+        flex-direction: column;
+    }
+
+    .expense-card {
+        padding: 18px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .edit-button,
+    .delete-button {
+        text-align: center;
+        width: 100%;
+    }
+}
+
+
+
+.back-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background-color: #6b7280;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.back-button:hover {
+    background-color: #4b5563;
 }
