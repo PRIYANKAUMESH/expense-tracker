@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.db.models import Sum
+from django.utils import timezone
 from .models import Expense
 
 
@@ -11,6 +12,22 @@ def expense_list(request):
     )["total"] or 0
 
     expense_count = expenses.count()
+    current_month = timezone.now().month
+    current_year = timezone.now().year
+    monthly_expenses = expenses.filter(
+    date__month=current_month,
+    date__year=current_year
+).aggregate(
+    total=Sum("amount")
+)["total"] or 0
+
+    
+    category_expenses = (
+    expenses
+    .values("category")
+    .annotate(total=Sum("amount"))
+    .order_by("-total")
+)
 
     return render(
         request,
@@ -19,6 +36,8 @@ def expense_list(request):
             "expenses": expenses,
             "total_expenses": total_expenses,
             "expense_count": expense_count,
+            "monthly_expenses": monthly_expenses,
+            "category_expenses": category_expenses,
         }
     )
 def add_expense(request):

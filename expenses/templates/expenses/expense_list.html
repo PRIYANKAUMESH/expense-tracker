@@ -5,6 +5,7 @@
 <head>
     <title>Expense Tracker</title>
     <link rel="stylesheet" href="{% static 'expenses/style.css' %}?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -15,21 +16,50 @@
 
     <div class="summary">
 
-        <div>
-            <h3>Total Spent</h3>
-            <p>₹{{ total_expenses }}</p>
-        </div>
-
-        <div>
-            <h3>Total Expenses</h3>
-            <p>{{ expense_count }}</p>
-        </div>
-
+    <div>
+        <h3>Total Spent</h3>
+        <p>₹{{ total_expenses }}</p>
     </div>
+
+    <div>
+        <h3>This Month</h3>
+        <p>₹{{ monthly_expenses }}</p>
+    </div>
+
+    <div>
+        <h3>Total Expenses</h3>
+        <p>{{ expense_count }}</p>
+    </div>
+
+</div>
 
     <a class="add-button" href="{% url 'add_expense' %}">
         + Add Expense
     </a>
+    <div class="category-section">
+
+    <h2>Spending by Category</h2>
+
+    {% for category in category_expenses %}
+
+        <div class="category-card">
+
+            <div>
+                <h3>{{ category.category }}</h3>
+                <p>Total spent in this category</p>
+            </div>
+
+            <strong>₹{{ category.total }}</strong>
+
+        </div>
+
+    {% empty %}
+
+        <p>No category data available.</p>
+
+    {% endfor %}
+
+</div>
 
     <hr>
 
@@ -73,6 +103,43 @@
     {% endfor %}
 
 </div>
+<script>
+    const categories = [
+        {% for category in category_expenses %}
+            "{{ category.category }}",
+        {% endfor %}
+    ];
 
+    const amounts = [
+        {% for category in category_expenses %}
+            {{ category.total }},
+        {% endfor %}
+    ];
+
+    const ctx = document.getElementById("expenseChart");
+
+    new Chart(ctx, {
+        type: "bar",
+
+        data: {
+            labels: categories,
+
+            datasets: [{
+                label: "Amount Spent (₹)",
+                data: amounts
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
 </body>
 </html>
